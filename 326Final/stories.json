@@ -1,0 +1,21 @@
+{
+    "high_score": 0,
+    "stories": [
+    {
+        "title": "The Midnight Heist",
+        "raw_text": "At midnight, a sneaky {noun} crept into the {place} to steal a {adjective} {object} before starting to {verb}.",
+      "answer_key": ["raccoon", "museum", "golden", "banana", "dance"]
+    },
+    {
+      "title": "Campus Chaos",
+      "raw_text": "During finals week, a {adjective} professor rode a {noun} across the {place} while loudly {verb}ing about {plural_noun}.",
+      "answer_key": ["sleepy", "scooter", "quad", "rant", "deadlines"]
+    },
+    {
+      "title": "Space Delivery",
+      "raw_text": "Captain Nova piloted the {adjective} ship to {place}, where an alien {noun} demanded five {plural_noun} or it would {verb}.",
+      "answer_key": ["rusty", "Mars", "chef", "tacos", "explode"]
+
+      }
+    ]
+}
