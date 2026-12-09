@@ -253,6 +253,30 @@ class MadLibsGame:
         Primary author: Quentin Ali
         Technique claimed: Use of a key function (which can be a lambda expression) with one of the following commands: list.sort(), sorted(), min(), or max()
         """
+        #update cumulative scores
+        for player, score in round_scores.items():
+            self.players[player] += score
+            
+        #check for new highscore
+        current_high = max(self.players.values())
+        
+        if current_high > self.high_score:
+            self.high_score = current_high
+            print(f"New Program high score:{self.high_score}")
+        
+        #determine top three players
+        top_three = sorted(
+            self.players.items(),
+            key=lambda item: item[1],
+            reverse=True
+            )[:3]
+        
+        print("\n--- TOP 3 PLAYERS ---")
+        for player, score in top_three:
+            print(f"{player}: {score}")
+            
+        return top_three
+        
     def increase_round(self):
         """Increment the round counter and print remaining rounds.
 
