@@ -78,6 +78,20 @@ def __str__(self):
         Primary author: Jonah Martin
         Technique claimed: Magic methods other than __init__()
         """
+        prompt_counts = {}
+        for prompt in self.prompts:
+            prompt_counts[prompt] = prompt_counts.get(prompt, 0) + 1
+            
+            breakdown = ", ". join(
+                f"{count} {label}" for label, count in prompt_counts.items()
+             )
+            lines = [
+                f"Title: {self.title}",
+            f"Difficulty: {self.get_difficulty()} ({len(self.prompts)} blanks)",
+            f"Needed: {breakdown}",
+                
+            ]
+            return "\n".join(lines)
         
 class MadLibsGame:
     """Manages players, rounds, stories, word originality, and scores."""
@@ -110,6 +124,16 @@ class MadLibsGame:
         Technique claimed: Use of json.dumps(), json.loads(), json.dump(), or json.load()
         """
         
+        with open (filepath, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            
+        self.high_score = data.get("high_score", 0)
+        return [
+            StoryTemplate(s["title"], s["raw_text"], s["prompts"], s["answer_key"])
+            for s in data["stories"]
+
+        ]
+        
     def answer_matching(self, guesses, answer_key):
         """Score guesses using a stemmed and Levenshtein edit-distance algorithm.
 
@@ -127,9 +151,58 @@ class MadLibsGame:
         Raises:
             ValueError: If guesses and answer_key have different lengths.
 
-        Primary author: Yasmin Kotb
+        Primary author: Ethan Miller
         Technique claimed: Sequence unpacking
         """
+        if len(guesses) != len(answer_key):
+            raise ValueError("The numner of guesses must match the number of answers. ")
+        
+        suffixes = ("ing", "ed", "es", "ly", "s")
+        points = 0
+        notes = []
+        
+        def get_stem(word):
+            for suffix in suffixes:
+                if word.endswith(suffix) and len(word) > len(suffix) + 2:
+                    return word[: -len(suffix)]
+            return word
+        for guess, target in zip(guesses, answer_key):
+            clean_guess, clean_target = guess.strip().lower(), target.strip().lower()
+            
+            if clean_guess == clean_target:
+                points += 5
+                notes.append(f"'{guess}': Stem match with '{target}' (+3)")
+                continue
+            
+            #counts the spelling difference from left to right
+            edits = 0
+            guess_pos = 0
+            target_pos = 0
+            while guess_pos < len(clean_guess) and target_pos < len(clean_target):
+                if clean_guess[guess_pos] == clean_target[target_pos]:
+                    guess_pos += 1
+                    target_pos += 1
+                else:
+                    edits += 1
+                    if len(clean_guess) > len(clean_target):
+                        guess_pos += 1
+                    elif len(clean_target) > len(clean_guess):
+                        target_pos += 1
+                    else:
+                        guess_pos += 1
+                        target_pos += 1
+            edits += (len(clean_guess) - guess_pos) + (len(clean_target) - target_pos)
+
+            if edits <= 2:
+                points += 2
+                notes.append(f"'{guess}': Close spelling to '{target}' (+2)")
+            else:
+                points += 1
+                notes.append(f"'{guess}': Creative word (+1)")
+
+        return points, notes
+            
+        
         
     def check_word_variety(self, player_words):
         """Award +1 bonus point for each word not yet used in the game.
