@@ -316,7 +316,7 @@ class MadLibsGame:
             file.write("Game Summary\n")
             file.write("============\n")
     
-            for player, score in self.scores.items():
+            for player, score in self.players.items():
                 file.write(f"{player}: {score} points\n")
     
         print(f"Game summary saved to {filename}")
