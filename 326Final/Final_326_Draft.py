@@ -80,11 +80,12 @@ class StoryTemplate:
         )
 
         return "Hard" if difficulty_score >= 7.5 else "Standard"
+    
     def __str__(self):
         """Return a formatted multi-line preview card for the story.
 
         Returns:
-            str: Summary card with title, difficulty, blank count, and prompt types.
+            String with summary card with title, difficulty, blank count, and prompt types.
 
         Primary author: Jonah Martin
         Technique claimed: Magic methods other than __init__()
@@ -216,8 +217,6 @@ class MadLibsGame:
                 notes.append(f"'{guess}': Creative word (+1)")
 
         return points, notes
-            
-        
 
     def check_word_variety(self, player_words):
         """Award +1 bonus point for each word not yet used in the game.
@@ -239,7 +238,6 @@ class MadLibsGame:
         self.used_words = self.used_words.union(new_words)
 
         return len(new_words)
-
    
     def play_round(self, story):
         """Run one round where each player fills in the StoryTemplate.
@@ -329,13 +327,14 @@ class MadLibsGame:
         
         self.current_round += 1
         if self.current_round == self.max_rounds:
-            print(f"\nFinal Round! (Round {self.current_round}/{self.max_rounds})")
+            print(f"\nFinal Round!! (Round {self.current_round}/{self.max_rounds})")
         else:
             print(
-                f"\nStarting Round {self.current_round}/{self.max_rounds} "
+                f"\nStarting Round: {self.current_round}/{self.max_rounds} "
                 f"({self.max_rounds - self.current_round} left after this)."     
             )
         return True
+    
     def reset_round(self):
         """Reset the round counter back to 1 at the end of a game.
 
@@ -364,6 +363,7 @@ class MadLibsGame:
                 file.write(f"{player}: {score} points\n")
     
         print(f"Game summary saved to {filename}")
+        
     def run(self):
         """Run the full multi-round game loop."""
         while True:
