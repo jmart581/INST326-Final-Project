@@ -276,7 +276,7 @@ class MadLibsGame:
         return round_scores
                 
     def update_scores(self, round_scores):
-        """Update cumulative totals, check high score, and print top 3.
+        """Update cumulative totals, check high score.
 
         Args:
             round_scores (dict[str, int]): Points earned this round.
@@ -285,7 +285,6 @@ class MadLibsGame:
             list[tuple[str, int]]: Top three (player, score) pairs.
 
         Primary author: Quentin Ali
-        Technique claimed: Use of a key function (which can be a lambda expression) with one of the following commands: list.sort(), sorted(), min(), or max()
         """
         #update cumulative scores
         for player, score in round_scores.items():
@@ -297,7 +296,22 @@ class MadLibsGame:
         if current_high > self.high_score:
             self.high_score = current_high
             print(f"New Program high score:{self.high_score}")
+
+        return self.get_top_three()
         
+    def get_top_three()
+        """Detemine and displaythe top three players
+        
+        Args: N/A
+        
+        Returns: list[tuple[str, int]]: Top three (player, score) pairs
+        
+        Primary author; Quentin Ali
+        
+        Technique claimed: Use of a key function 
+            (which can be a lambda expression) with one of the following commands: 
+            list.sort(), sorted(), min(), or max()
+        """
         #determine top three players
         top_three = sorted(
             self.players.items(),
