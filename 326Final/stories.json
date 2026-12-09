@@ -1,21 +1,23 @@
 {
-    "high_score": 0,
-    "stories": [
+  "high_score": 0,
+  "stories": [
     {
-        "title": "The Midnight Heist",
-        "raw_text": "At midnight, a sneaky {noun} crept into the {place} to steal a {adjective} {object} before starting to {verb}.",
-      "answer_key": ["raccoon", "museum", "golden", "banana", "dance"]
+      "title": "Email to My Professor",
+      "raw_text": "Dear Dr. {}, I cannot make it to {} this {}. I am very {} and definitely not still asleep.",
+      "prompts": ["last name", "noun", "time of day", "adjective"],
+      "answer_key": ["Smith", "lecture", "morning", "sick"]
     },
     {
-      "title": "Campus Chaos",
-      "raw_text": "During finals week, a {adjective} professor rode a {noun} across the {place} while loudly {verb}ing about {plural_noun}.",
-      "answer_key": ["sleepy", "scooter", "quad", "rant", "deadlines"]
+      "title": "A Doctor Visit",
+      "raw_text": "Thank you for seeing me, Doctor {}. Ever since I ate that {} at the {}, my {} won't stop making a weird noise.",
+      "prompts": ["last name", "noun", "place", "body part"],
+      "answer_key": ["House", "burrito", "bar", "knee"]
     },
     {
-      "title": "Space Delivery",
-      "raw_text": "Captain Nova piloted the {adjective} ship to {place}, where an alien {noun} demanded five {plural_noun} or it would {verb}.",
-      "answer_key": ["rusty", "Mars", "chef", "tacos", "explode"]
-
-      }
-    ]
+      "title": "Mid-Life Crisis",
+      "raw_text": "I finally quit my {} job, bought a {} motorcycle, and moved to {} to become a professional {} influencer.",
+      "prompts": ["adjective", "color", "place", "noun"],
+      "answer_key": ["boring", "red", "Miami", "fitness"]
+    }
+  ]
 }

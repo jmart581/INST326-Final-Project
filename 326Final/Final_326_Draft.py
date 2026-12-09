@@ -80,7 +80,7 @@ class StoryTemplate:
         )
 
         return "Hard" if difficulty_score >= 7.5 else "Standard"
-def __str__(self):
+    def __str__(self):
         """Return a formatted multi-line preview card for the story.
 
         Returns:
@@ -92,17 +92,16 @@ def __str__(self):
         prompt_counts = {}
         for prompt in self.prompts:
             prompt_counts[prompt] = prompt_counts.get(prompt, 0) + 1
-            
-            breakdown = ", ". join(
-                f"{count} {label}" for label, count in prompt_counts.items()
-             )
-            lines = [
-                f"Title: {self.title}",
+
+        breakdown = ", ".join(
+            f"{count} {label}" for label, count in prompt_counts.items()
+        )
+        lines = [
+            f"Title: {self.title}",
             f"Difficulty: {self.get_difficulty()} ({len(self.prompts)} blanks)",
             f"Needed: {breakdown}",
-                
-            ]
-            return "\n".join(lines)
+        ]
+        return "\n".join(lines)
         
 class MadLibsGame:
     """Manages players, rounds, stories, word originality, and scores."""
@@ -181,7 +180,12 @@ class MadLibsGame:
             clean_guess, clean_target = guess.strip().lower(), target.strip().lower()
             
             if clean_guess == clean_target:
-                points += 5
+             points += 5
+             notes.append(f"'{guess}': Exact match (+5)")
+             continue
+            
+            if get_stem(clean_guess) == get_stem(clean_target):
+                points += 3
                 notes.append(f"'{guess}': Stem match with '{target}' (+3)")
                 continue
             
@@ -249,7 +253,30 @@ class MadLibsGame:
         Primary author: Ethan Miller
         Technique claimed: Composition of two custom classes
         """
+        print(f"\n=== Story ===\n{story}")
+        round_scores = {}
         
+        for player in self.players:
+            print(f"\n{player}, it is your turn")
+            words = []
+            
+            for i, hint in enumerate(story.prompts, start=1):
+                word = input(f"Word {i}/{len(story.prompts)} ({hint}): ").strip()
+                while not word:
+                    word = input("Cannot be empty, try again: ").strip()
+                words.append(word)
+
+            base_pts, notes = self.answer_matching(words, story.answer_key)
+            bonus = self.check_word_variety(words)
+            round_scores[player] = base_pts + bonus
+
+            print("\n" + story.generate_story(words))
+            for note in notes:
+                print(f"  - {note}")
+            print(f"{player} earned {base_pts} + {bonus} originality bonus = {base_pts + bonus} pts.")
+
+        return round_scores
+                
     def update_scores(self, round_scores):
         """Update cumulative totals, check high score, and print top 3.
 
@@ -295,11 +322,28 @@ class MadLibsGame:
         Primary author: Jonah Martin
         Technique claimed: f-strings containing expressions
         """
+        if self.current_round >= self.max_rounds:
+            print(f"\nGame over after {self.max_rounds} rounds!")
+            self.reset_round()
+            return False
+        
+        self.current_round += 1
+        if self.current_round == self.max_rounds:
+            print(f"\nFinal Round! (Round {self.current_round}/{self.max_rounds})")
+        else:
+            print(
+                f"\nStarting Round {self.current_round}/{self.max_rounds} "
+                f"({self.max_rounds - self.current_round} left after this)."     
+            )
+        return True
     def reset_round(self):
         """Reset the round counter back to 1 at the end of a game.
 
-        Primary author: Jonah Martin
+        Primary author: Ethan Miller
         """
+        self.current_round = 1
+        print(f"Round counter reset to {self.current_round}/{self.max_rounds}.")
+        
     def save_summary(self, filename="game_summary.txt"):
         """Save the final scores to a text file.
     
@@ -322,13 +366,24 @@ class MadLibsGame:
         print(f"Game summary saved to {filename}")
     def run(self):
         """Run the full multi-round game loop."""
-        
+        while True:
+            story = self.stories[(self.current_round -1) % len(self.stories)]
+            round_scores = self.play_round(story)
+            self.update_scores(round_scores)
+            if not self.increase_round():
+                break
+        self.save_summary()
+            
 if __name__ == "__main__":
     raw_names = input("Enter player names separated by commas: ")
     names = [n.strip() for n in raw_names.split(",") if n.strip()] or ["Player 1"]
-    game = MadLibsGame(player_names=names, max_rounds=2, story_file="stories.json")
-    game.run()
-    
+    game = MadLibsGame(player_names=names, max_rounds=3, story_file="stories.json")
+
+    while True:
+        game.run()
+        again = input("\nPlay another game? (y/n): ").strip().lower()
+        if again != "y":
+            break
         
     
         

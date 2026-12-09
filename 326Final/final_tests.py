@@ -1,47 +1,100 @@
 import json
 import os
-import tempfile
 import unittest
 from unittest.mock import patch
 
-from Final_326 import MadLibsGame, StoryTemplate
-class TestStoryTemplate(unittest.TestCase):
-    """Tests for the StoryTemplate class."""
+from Final_326_Draft import MadLibsGame, StoryTemplate
+
+
+class TestMadLibs(unittest.TestCase):
+    """Unit tests for StoryTemplate and MadLibsGame."""
 
     def setUp(self):
         self.story = StoryTemplate(
-            title="The Midnight Heist",
-            raw_text="At midnight, a sneaky {} crept into the {} to steal a {} banana.",
-            prompts=["noun", "place", "adjective"],
-            answer_key=["raccoon", "museum", "golden"],
+            "The Shibuya Incident",
+            "At Shibuya, a {} sorcerer used {} to defeat a {} curse.",
+            ["adjective", "noun", "adjective"],
+            ["limitless", "hollow", "special"],
         )
+        self.story_file = "temp_stories.json"
+        self.summary_file = "temp_summary.txt"
 
-    def test_generate_story_valid(self):
-        result = self.story.generate_story([" cat ", "library", "shiny"])
-        expected = "At midnight, a sneaky cat crept into the library to steal a shiny banana."
-        self.assertEqual(result, expected)
-        
-    def test_generate_story_wrong_count(self):
-        with self.assertRaises(ValueError):
-            self.story.generate_story(["only_one"])
+        data = {
+            "high_score": 10,
+            "stories": [{
+                "title": "The Shibuya Incident",
+                "raw_text": "A {} appeared in {} with {} energy.",
+                "prompts": ["noun", "place", "adjective"],
+                "answer_key": ["sukuna", "shibuya", "cursed"],
+            }],
+        }
+        with open(self.story_file, "w", encoding="utf-8") as f:
+            json.dump(data, f)
 
-    def test_generate_story_empty_word(self):
-        with self.assertRaises(ValueError):
-            self.story.generate_story(["cat", "   ", "shiny"])
+        self.game = MadLibsGame(["Gojo", "Yuji"], 2, self.story_file)
 
-    def test_get_difficulty(self):
-        easy_story = StoryTemplate(
-            title="Short",
-            raw_text="A {} sat on a {} in the big sunny park today with friends.",
-            prompts=["noun", "noun"],
-            answer_key=["cat", "mat"],
+    def tearDown(self):
+        for path in (self.story_file, self.summary_file):
+            if os.path.exists(path):
+                os.remove(path)
+
+    def test_story_template(self):
+        self.assertEqual(
+            self.story.generate_story([" strong ", "domain", "wild"]),
+            "At Shibuya, a strong sorcerer used domain to defeat a wild curse.",
         )
-        self.assertEqual(easy_story.get_difficulty(), "Standard")
+        with self.assertRaises(ValueError):
+            self.story.generate_story(["gojo"])
+        with self.assertRaises(ValueError):
+            self.story.generate_story(["strong", "   ", "wild"])
+
+        easy = StoryTemplate("Jujutsu High", "Yuji found a {} at the {} in Tokyo today.", ["noun", "place"], ["orb", "gym"])
+        self.assertEqual(easy.get_difficulty(), "Standard")
         self.assertEqual(self.story.get_difficulty(), "Hard")
 
-    def test_str_format(self):
-        output = str(self.story)
-        self.assertIn("Title: The Midnight Heist", output)
-        self.assertIn("3 blanks", output)
-        self.assertIn("1 noun", output)
+        card = str(self.story)
+        self.assertIn("Title: The Shibuya Incident", card)
+        self.assertIn("3 blanks", card)
+        self.assertIn("2 adjective", card)
 
+    def test_load_and_scoring(self):
+        self.assertEqual(self.game.high_score, 10)
+        self.assertEqual(self.game.stories[0].title, "The Shibuya Incident")
+
+        pts, notes = self.game.answer_matching(
+            ["sukuna", "fighting", "shibya", "ramen"],
+            ["sukuna", "fight", "shibuya", "domain"],
+        )
+        self.assertEqual(pts, 11)  # 5 + 3 + 2 + 1
+        self.assertEqual(len(notes), 4)
+        with self.assertRaises(ValueError):
+            self.game.answer_matching(["sukuna"], ["sukuna", "shibuya"])
+
+        self.assertEqual(self.game.check_word_variety(["gojo", "yuji", "megumi"]), 3)
+        self.assertEqual(self.game.check_word_variety(["gojo", "YUJI", "nobara"]), 1)
+
+    def test_scores_and_rounds(self):
+        top = self.game.update_scores({"Gojo": 15, "Yuji": 8})
+        self.assertEqual(self.game.high_score, 15)
+        self.assertEqual(top[0], ("Gojo", 15))
+
+        self.assertTrue(self.game.increase_round())
+        self.assertEqual(self.game.current_round, 2)
+        self.assertFalse(self.game.increase_round())
+        self.assertEqual(self.game.current_round, 1)
+
+    @patch("builtins.input", side_effect=["sukuna", "shibuya", "cursed", "panda", "kyoto", "strong"])
+    def test_play_round_and_save(self, mock_input):
+        scores = self.game.play_round(self.game.stories[0])
+        self.assertEqual(scores, {"Gojo": 18, "Yuji": 6})
+
+        self.game.update_scores(scores)
+        self.game.save_summary(self.summary_file)
+        with open(self.summary_file, "r", encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn("Gojo: 18 points", content)
+        self.assertIn("Yuji: 6 points", content)
+
+
+if __name__ == "__main__":
+    unittest.main()
