@@ -214,7 +214,7 @@ class MadLibsGame:
         return points, notes
             
         
-        
+
     def check_word_variety(self, player_words):
         """Award +1 bonus point for each word not yet used in the game.
 
@@ -227,7 +227,16 @@ class MadLibsGame:
         Primary author: Yasmin Kotb
         Technique claimed: Set operations (union, intersection, difference, or symmetric difference) on sets or frozensets
         """
-        
+
+        new_words = {
+            word.strip().lower() for word in player_words
+        } - self.used_words
+
+        self.used_words = self.used_words.union(new_words)
+
+        return len(new_words)
+
+   
     def play_round(self, story):
         """Run one round where each player fills in the StoryTemplate.
 
@@ -291,17 +300,26 @@ class MadLibsGame:
 
         Primary author: Jonah Martin
         """
-        
     def save_summary(self, filename="game_summary.txt"):
         """Save the final scores to a text file.
-
+    
         Args:
             filename (str): Output file path.
-
-        Primary author: Ethan Miller
+    
+        Side Effects:
+            Creates a text file containing each player's final score.
+    
+        Primary author: Yasmin Kotb
         Technique claimed: with statements
-        """  
-        
+        """
+        with open(filename, "w", encoding="utf-8") as file:
+            file.write("Game Summary\n")
+            file.write("============\n")
+    
+            for player, score in self.scores.items():
+                file.write(f"{player}: {score} points\n")
+    
+        print(f"Game summary saved to {filename}")
     def run(self):
         """Run the full multi-round game loop."""
         
