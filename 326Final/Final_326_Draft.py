@@ -16,7 +16,7 @@ class StoryTemplate:
             self.prompts = prompts
             self.answer_key = answer_key
             
-def generate_story(self, player_words):
+    def generate_story(self, player_words):
         """Fill all {} blanks in the story with the player's words.
 
         Args:
@@ -35,17 +35,20 @@ def generate_story(self, player_words):
             raise ValueError("The number of words must match the number of blanks.")
 
         cleaned = [word.strip() for word in player_words]
+
         if any(not word for word in cleaned):
             raise ValueError("Player words cannot be empty.")
 
         completed = self.raw_text
+
         for word in cleaned:
             completed = completed.replace("{}", word, 1)
 
         return completed
-    
-def get_difficulty(self):
-    """Calculate story difficulty from word length, unique letters, and blank density.
+      
+    def get_difficulty(self):
+        """Calculate story difficulty from word length, unique letters,
+        and blank density.
 
         Returns:
             str: "Hard" or "Standard".
@@ -53,22 +56,30 @@ def get_difficulty(self):
         Primary author: David Adebamowo
         Technique claimed: Conditional expressions
         """
-    total_words = max(len(self.raw_text.split()), 1)
-    blank_density = len(self.prompts) / total_words
-    
-    total_length = 0
-    total_unique_letters = 0
-    for word in self.answer_key:
-        cleaned = word.strip().lower()
-        total_length += len(cleared)
-        total_unique_letters += len(set(cleaned))
-        
-    avg_length = total_length/len(self.answer_key)
-    avg_unique = total_unique_letters/ len(answer_key)
-    difficulty_score = (avg_length * 0.5) + (avg_unique * 0.5) + (blank_density * 10)
-        
-    return "Hard" if difficulty_score >= 7.5 else "standard"
+        if not self.answer_key:
+            return "Standard"
 
+        total_words = max(len(self.raw_text.split()), 1)
+        blank_density = len(self.prompts) / total_words
+
+        total_length = 0
+        total_unique_letters = 0
+
+        for word in self.answer_key:
+            cleaned = word.strip().lower()
+            total_length += len(cleaned)
+            total_unique_letters += len(set(cleaned))
+
+        avg_length = total_length / len(self.answer_key)
+        avg_unique = total_unique_letters / len(self.answer_key)
+
+        difficulty_score = (
+            (avg_length * 0.5)
+            + (avg_unique * 0.5)
+            + (blank_density * 10)
+        )
+
+        return "Hard" if difficulty_score >= 7.5 else "Standard"
 def __str__(self):
         """Return a formatted multi-line preview card for the story.
 
