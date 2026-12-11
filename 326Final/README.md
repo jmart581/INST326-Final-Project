@@ -1,1 +1,48 @@
+Tantalum (TA) - Multiplayer Mad Libs Game
+1. Project Overview
+      Tantalum is a multiplayer, text based Mad Libs game developed in Python. Players complete by        filling in missing words in prewritten stories using prompts such as nouns, verbs, and              adjectives. The game allows multiple players to participate, tracks their scores across             rounds, and displayed the top three players at the end. Players can choose from different           stories and use their creativity to complete each one.The goal is to create an interactive          word game that combines creativity, word matching, and friendly competition.
+
+2. Group Members
+   David Adebamowo
+   Quentin Ali
+   Yasmin Kotb
+   Jonah Martin
+   Ethan Miller
+
+3. Files and Their Purposes
+
+
+
+
+
+4. How to Run the Program
+   The program requires Python 3.
+     1. Open a terminal.
+     2. Navigate to the 326Final directory:
+           cd 326Final Run the program: python Final_326_Draft.py
+   Make sure stories.json is in the same directory as the main Python program.
+
+
+
+5. How to Play
+      1. How to Play Start the program using the instructions above.
+      2. Enter the number of players.
+      3. Each player enters their username.
+      4. Select one of the available stories.
+      5. Players take turns filling in the missing words based on the prompts provided.
+      6. Once everyone has entered their words, the game generates the completed stories.
+      7. Players receive points based on how well their answers match the target words.
+      8. Scores are tracked across rounds.
+      9. At the end of the game, the top three players are displayed.
+   The game also provides a summary of the final scores.
+
+
+6. 
+
+
+
+
+
+
+
 
