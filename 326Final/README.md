@@ -47,4 +47,18 @@ To Run the program you can open either your Terminal on Mac or Windows Powershel
 * **Word Blanks** ([Email to My Professor](https://www.wordblanks.com/mad-libs/humor/email-to-my-professor/), [A Doctor's Visit](https://www.wordblanks.com/mad-libs/health/a-doctors-visit/), [Self-Help Mad Libs](https://www.wordblanks.com/mad-libs/self-help/)): Used as inspiration for the three story templates in `stories.json`, adapted into 4-blank stories with custom prompts and target answer keys.
 
 ## 7. Attribution Table
-
+   |Method/Function | Primary Author | Techniques Demonstrated|
+   |:---------------|:---------------|:-----------------------|
+   generate_story() | David Adebamowo | Comprehensions or generator expressions
+   get_difficulty() | David Adebamowo | Conditional expressions
+   __str__() | Jonah Martin | Magic methods other than __init__()
+   load_stories() | Quentin Ali | JSON processiong(json.load)
+   answer_matching() | Ethan Miller | Sequence unpacking
+   check_word_variety() | Yasmin Kotb | Set operations
+   play_round() | Ethan Miller | Sequence unpacking
+   update_scores() | Quentin Ali | n/a
+   get_top_three() | Quentin Ali | Key function(sorted..., key=lambda ...))
+   increase_round() | Jopnah Martin | f-strings containing expressions
+   reset_round | Ethan Miller | N/A
+   save_summary | Yasmin Kotb | with statements
+   run() | Ethan Miller | N/A
