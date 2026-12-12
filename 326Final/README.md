@@ -10,12 +10,16 @@ Tantalum (TA) - Multiplayer Mad Libs Game
    Ethan Miller
 
 3. Files and Their Purposes
+   '326Final/Final_326_Draft.py' The main script for the Madlibs game containing 2 classes that being 'StoryTemplate' and 'MadLibsGame' along with functions and the final loop at the end for round adjustment
+    '326Final/stories.json' A JSON file storing the saved program scores and the templates for the stories used when running
+    '326Final/final_tests.py' The unit tests for used for testing the story generation, difficulty calculations, answer matching and word variety bonuses
+    '326Final/game_summary.txt' summary of the most recent game containing the players ranked lowest to highest based off their scores
 
 
 
 
 
-4. How to Run the Program
+5. How to Run the Program
    The program requires Python 3.
      1. Open a terminal.
      2. Navigate to the 326Final directory:
@@ -24,7 +28,7 @@ Tantalum (TA) - Multiplayer Mad Libs Game
 
 
 
-5. How to Play
+6. How to Play
       1. How to Play Start the program using the instructions above.
       2. Enter the number of players.
       3. Each player enters their username.
@@ -37,7 +41,7 @@ Tantalum (TA) - Multiplayer Mad Libs Game
    The game also provides a summary of the final scores.
 
 
-6. 
+
 
 
 
