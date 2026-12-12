@@ -40,6 +40,37 @@ Tantalum (TA) - Multiplayer Mad Libs Game
       9. At the end of the game, the top three players are displayed.
    The game also provides a summary of the final scores.
 
+7. Attribution Table
+
+         Method/Function      Primary Author            Techniques Demonstrated
+   generate_story()          David Adebamowo          Comprehensions or generator
+                                                         expressions
+   get_difficulty()          David Adebamowo          Conditional expressions
+
+   __str__()                 Jonah Martin              Magic methods other than
+                                                         __init__()
+   load_stories()            Quentin Ali               JSON processiong(json.load)
+
+   answer_matching()         Ethan Miller               Sequence unpacking
+
+   check_word_variety()      Yasmin Kotb                Set operations
+
+   play_round()              Ethan Miller               Sequence unpacking
+
+   update_scores()           Quentin Ali                n/a
+
+   get_top_three()           Quentin Ali                Key function(sorted...,
+                                                          key=lambda ...))
+   increase_round()          Jopnah Martin              f-strings containing expressions
+
+   reset_round               Ethan Miller               N/A
+
+   save_summary              Yasmin Kotb                with statements
+
+   run()                     Ethan Miller               N/A
+
+   
+
 
 
 
