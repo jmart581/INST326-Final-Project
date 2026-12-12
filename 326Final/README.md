@@ -56,7 +56,7 @@ To Run the program you can open either your Terminal on Mac or Windows Powershel
    answer_matching() | Ethan Miller | Sequence unpacking
    check_word_variety() | Yasmin Kotb | Set operations
    play_round() | Ethan Miller | Sequence unpacking
-   update_scores() | Quentin Ali | n/a
+   update_scores() | Quentin Ali | N/A
    get_top_three() | Quentin Ali | Key function(sorted..., key=lambda ...))
    increase_round() | Jopnah Martin | f-strings containing expressions
    reset_round | Ethan Miller | N/A
