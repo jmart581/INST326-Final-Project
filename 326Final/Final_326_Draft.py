@@ -299,7 +299,7 @@ class MadLibsGame:
 
         return self.get_top_three()
         
-    def get_top_three()
+    def get_top_three(self)
         """Detemine and displaythe top three players
         
         Args: N/A
